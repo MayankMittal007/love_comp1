@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Love Compatibility Test</title>
+
+<style>
+
+/* reset */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+/* romantic background */
+
+body{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Georgia,serif;
+text-align:center;
+overflow:hidden;
+
+background:linear-gradient(135deg,#ff9ecf,#ff5fa2,#ff2e63,#c45cff);
+background-size:400% 400%;
+animation:bgmove 10s infinite alternate;
+
+color:white;
+
+}
+
+@keyframes bgmove{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+/* container */
+
+#container{
+
+max-width:700px;
+padding:40px;
+z-index:10;
+
+}
+
+/* proposal icon */
+
+#proposal{
+
+font-size:70px;
+margin-bottom:20px;
+animation:float 3s infinite ease-in-out;
+
+}
+
+@keyframes float{
+
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+
+}
+
+/* question */
+
+#question{
+
+font-size:36px;
+margin-bottom:40px;
+min-height:90px;
+
+}
+
+/* buttons */
+
+button{
+
+padding:15px 35px;
+margin:10px;
+font-size:20px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+transition:.3s;
+
+}
+
+.yes{
+
+background:#ff2e63;
+color:white;
+
+}
+
+.yes:hover{
+
+transform:scale(1.1);
+
+}
+
+.no{
+
+background:#333;
+color:white;
+position:absolute;
+
+}
+
+/* hearts animation */
+
+.heart{
+
+position:absolute;
+top:-20px;
+font-size:22px;
+animation:fall linear infinite;
+
+}
+
+@keyframes fall{
+
+to{
+transform:translateY(110vh) rotate(360deg);
+}
+
+}
+
+/* loading */
+
+#loading{
+
+display:none;
+font-size:32px;
+
+}
+
+/* broken heart */
+
+#broken{
+
+font-size:120px;
+display:none;
+animation:break 2s;
+
+}
+
+@keyframes break{
+
+0%{transform:scale(0)}
+50%{transform:scale(1.5)}
+100%{transform:scale(1)}
+
+}
+
+/* final page */
+
+#final{
+
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(135deg,#3a0066,#6b1fff,#b84dff);
+background-size:400% 400%;
+animation:bgmove 8s infinite alternate;
+
+}
+
+/* final text */
+
+#finalText{
+
+font-size:42px;
+margin-bottom:25px;
+
+}
+
+/* video */
+
+video{
+
+width:20%;
+max-width:500px;
+border-radius:12px;
+box-shadow:0 0 25px rgba(0,0,0,0.7);
+
+}
+
+/* laughing emoji rain */
+
+.laugh{
+
+position:absolute;
+top:-40px;
+font-size:35px;
+animation:fall linear infinite;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="container">
+
+<div id="proposal">💍</div>
+
+<div id="question">
+
+Are you looking for love?
+
+</div>
+
+<button class="yes" onclick="nextQuestion()">Yes</button>
+
+<button class="no" id="noBtn">No</button>
+
+</div>
+
+<div id="loading">
+
+Analyzing your heart...
+
+</div>
+
+<div id="broken">💔</div>
+
+<div id="final">
+
+<div id="finalText">
+
+What is this then??????
+
+</div>
+
+<video id="prankVideo" controls>
+
+<source src="love.mp4" type="video/mp4">
+
+</video>
+
+</div>
+
+<script>
+
+/* questions */
+
+let questions=[
+
+"Why do you want love right now?",
+
+"Do you feel lonely these days?",
+
+"Are you trying to fill the empty space in your heart?",
+
+"Do you believe someone new will make everything better?",
+
+"Are you ready to open your heart again?",
+
+"Is this really about love or forgetting?",
+
+"Why are you searching for someone else when you still love her?",
+
+"Are you really sure?"
+
+]
+
+let index=0
+
+let q=document.getElementById("question")
+
+let no=document.getElementById("noBtn")
+
+/* typing effect */
+
+function type(text){
+
+q.innerHTML=""
+
+let i=0
+
+let t=setInterval(()=>{
+
+q.innerHTML+=text[i]
+
+i++
+
+if(i>=text.length)clearInterval(t)
+
+},40)
+
+}
+
+/* run away button */
+
+function moveNo(){
+
+let x=Math.random()*window.innerWidth*0.8
+let y=Math.random()*window.innerHeight*0.8
+
+no.style.left=x+"px"
+no.style.top=y+"px"
+
+}
+
+no.addEventListener("mouseover",moveNo)
+no.addEventListener("touchstart",moveNo)
+
+/* next question */
+
+function nextQuestion(){
+
+if(index<questions.length){
+
+type(questions[index])
+index++
+
+}
+
+else{
+
+loadingPhase()
+
+}
+
+}
+
+/* fake compatibility */
+
+function loadingPhase(){
+
+document.getElementById("container").style.display="none"
+
+let load=document.getElementById("loading")
+
+load.style.display="block"
+
+let percent=0
+
+let fake=setInterval(()=>{
+
+load.innerHTML="Analyzing heart compatibility "+percent+"%"
+
+percent+=5
+
+if(percent>100){
+
+clearInterval(fake)
+
+load.style.display="none"
+
+brokenHeart()
+
+}
+
+},120)
+
+}
+
+/* broken heart */
+
+function brokenHeart(){
+
+let b=document.getElementById("broken")
+
+b.style.display="block"
+
+setTimeout(()=>{
+
+b.style.display="none"
+
+showFinal()
+
+},2000)
+
+}
+
+/* show final page */
+
+function showFinal(){
+
+document.getElementById("final").style.display="flex"
+
+startLaughRain()
+
+/* play video */
+
+let video=document.getElementById("prankVideo")
+
+video.play()
+
+}
+
+/* hearts falling */
+
+function createHeart(){
+
+let h=document.createElement("div")
+
+h.className="heart"
+
+h.innerHTML="💗"
+
+h.style.left=Math.random()*100+"vw"
+
+h.style.animationDuration=5+Math.random()*5+"s"
+
+document.body.appendChild(h)
+
+setTimeout(()=>h.remove(),9000)
+
+}
+
+setInterval(createHeart,300)
+
+/* laughing emoji rain */
+
+function startLaughRain(){
+
+setInterval(()=>{
+
+let e=document.createElement("div")
+
+e.className="laugh"
+
+e.innerHTML="😂"
+
+e.style.left=Math.random()*100+"vw"
+
+e.style.animationDuration=3+Math.random()*3+"s"
+
+document.body.appendChild(e)
+
+setTimeout(()=>e.remove(),6000)
+
+},200)
+
+}
+
+</script>
+
+</body>
+
+</html>
